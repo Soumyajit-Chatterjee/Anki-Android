@@ -140,23 +140,15 @@ class SetDueDateDialog : DialogFragment() {
         binding = DialogSetDueDateBinding.inflate(layoutInflater)
         return MaterialAlertDialogBuilder(requireContext())
             .create {
-                title(
-                    text =
-                        TR
-                            .actionsSetDueDate()
-                            .toSentenceCase(R.string.sentence_set_due_date),
-                )
-                positiveButton(R.string.dialog_ok) { launchUpdateDueDate() }
+                titleWithHelpIcon(stringRes = R.string.set_due_date_title_help) {
+                    requireContext().openUrl(R.string.link_set_due_date_help)
+
+                }
+                positiveButton(R.string.dialog_set_button ) { launchUpdateDueDate() }
                 negativeButton(R.string.dialog_cancel)
-                neutralButton(R.string.help)
                 setView(binding.root)
             }.apply {
                 show()
-
-                // This onClickListener stops the dialog from closing when the button is clicked.
-                getButton(Dialog.BUTTON_NEUTRAL).setOnClickListener {
-                    openUrl(R.string.link_set_due_date_help)
-                }
 
                 lifecycleScope.launch {
                     viewModel.isValidFlow.collect { isValid -> positiveButton.isEnabled = isValid }
@@ -171,6 +163,7 @@ class SetDueDateDialog : DialogFragment() {
                         .first { it.position == position }
                         .let { selectedTab ->
                             tab.setIcon(selectedTab.icon)
+                            tab.setText(if (position == 0) R.string.set_due_date_tab_single else R.string.set_due_date_tab_range)
                         }
                 }.attach()
                 binding.tabLayout.selectTab(binding.tabLayout.getTabAt(0))

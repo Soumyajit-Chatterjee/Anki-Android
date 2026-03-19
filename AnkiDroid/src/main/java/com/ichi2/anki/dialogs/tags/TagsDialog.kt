@@ -179,12 +179,7 @@ class TagsDialog : AnalyticsDialogFragment {
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         binding = DialogTagsBinding.inflate(layoutInflater)
 
-        val positiveText =
-            if (type == DialogType.EDIT_TAGS) {
-                getString(R.string.dialog_ok)
-            } else {
-                getString(R.string.select)
-            }
+        val positiveText = getString(R.string.select)
 
         val tagsListLayout: RecyclerView.LayoutManager = LinearLayoutManager(requireContext())
         binding.tagsList.apply {
@@ -192,7 +187,7 @@ class TagsDialog : AnalyticsDialogFragment {
             layoutManager = tagsListLayout
         }
         binding.optionsGroup.apply {
-            isVisible = type != DialogType.EDIT_TAGS && type != DialogType.CUSTOM_STUDY
+            isVisible = false
             for (i in 0 until childCount) {
                 getChildAt(i).id = i
             }
@@ -381,7 +376,7 @@ class TagsDialog : AnalyticsDialogFragment {
                 .Builder(requireActivity())
                 .show {
                     title(text = getString(R.string.add_tag))
-                    positiveButton(R.string.dialog_ok)
+                    positiveButton(R.string.tag_editor_add_button)
                     negativeButton(R.string.dialog_cancel)
                     setView(R.layout.dialog_generic_text_input)
                 }.input(

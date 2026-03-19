@@ -300,7 +300,7 @@ class DatabaseErrorDialog : AsyncDialogFragment() {
                 alertDialog.show {
                     title(R.string.check_db_title)
                     message(text = message)
-                    positiveButton(R.string.dialog_ok) {
+                    positiveButton(R.string.check_db) {
                         requireDeckPicker().integrityCheck()
                         requireActivity().dismissAllDialogFragments()
                     }

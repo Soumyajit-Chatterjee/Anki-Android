@@ -115,7 +115,8 @@ class CardTemplateBrowserAppearanceEditor : AnkiActivity(R.layout.card_browser_a
 
     private fun showRestoreDefaultDialog() {
         AlertDialog.Builder(this).show {
-            positiveButton(R.string.dialog_ok) {
+            setTitle(R.string.card_template_restore_to_default_title)
+            positiveButton(R.string.card_template_restore_button) {
                 restoreDefaultAndClose()
             }
             negativeButton(R.string.dialog_cancel)

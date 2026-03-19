@@ -117,7 +117,7 @@ class ChangeNoteTypeDialog : AnalyticsDialogFragment() {
                 title(
                     text = TR.browsingChangeNotetype().toSentenceCase(R.string.sentence_change_note_type),
                 )
-                positiveButton(R.string.dialog_ok)
+                positiveButton(R.string.dialog_change_button)
                 negativeButton(R.string.dialog_cancel)
                 setView(binding.root)
             }.apply {
@@ -267,6 +267,9 @@ class ChangeNoteTypeDialog : AnalyticsDialogFragment() {
                 }
                 else -> throw IllegalStateException("invalid position: $position")
             }
+            val clozeColor = MaterialColors.getColor(requireContext(), R.attr.clozeColor, Color.BLUE)
+            binding.tabIcon.setColorFilter(clozeColor)
+            binding.tabText.setTextColor(clozeColor)
             tab.customView = binding.root
         }
 

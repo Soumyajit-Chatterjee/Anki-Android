@@ -162,7 +162,7 @@
         <item name="bottomSheetDialogTheme">@style/ThemeOverlay.App.BottomSheetDialog</item>
 
         <!-- HTML 'blue' -->
-        <item name="clozeColor">#0000FF</item>
+        <item name="clozeColor">#2196F3</item>
 
         <item name="incrementerButtonBackground">@color/white</item>
         <item name="incrementerInputBackground">@color/material_blue_grey_050</item>
